@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5fbff;
+  --foreground: #09111a;
+  --glass: rgba(255, 255, 255, 0.16);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --gradient-primary: linear-gradient(135deg, #0a4d68 0%, #0d7ea4 45%, #60f4d4 100%);
+  --gradient-mint: linear-gradient(160deg, #57e1d4 0%, #9df7e5 40%, #d7f9ff 100%);
+  --nav-blur: rgba(9, 17, 26, 0.45);
+  --shadow-soft: 0 24px 60px rgba(5, 38, 63, 0.28);
+  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 20px 40px rgba(9, 35, 58, 0.16);
+  --font-sans: var(--font-geist-sans), system-ui;
+  --font-mono: var(--font-geist-mono), ui-monospace;
+}
+
+:root.dark {
+  --background: #040910;
+  --foreground: #e7f7ff;
+  --glass: rgba(12, 28, 54, 0.5);
+  --glass-border: rgba(104, 180, 221, 0.32);
+  --gradient-primary: linear-gradient(135deg, #0a4d68 0%, #003777 35%, #69ffe0 100%);
+  --gradient-mint: linear-gradient(160deg, #1d8cf8 0%, #39e8c0 50%, #d4fff3 100%);
+  --nav-blur: rgba(5, 16, 28, 0.7);
+  --shadow-soft: 0 28px 70px rgba(0, 0, 0, 0.55);
+  --shadow-glass: inset 0 1px 0 rgba(144, 233, 255, 0.24),
+    0 25px 45px rgba(5, 21, 33, 0.55);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, rgba(82, 200, 255, 0.12) 0%, transparent 45%)
+      no-repeat,
+    radial-gradient(circle at 80% 10%, rgba(111, 255, 227, 0.16) 0%, transparent 40%)
+      no-repeat,
+    radial-gradient(circle at 50% 90%, rgba(36, 116, 255, 0.12) 0%, transparent 50%)
+      no-repeat,
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  filter: blur(120px);
+  transform: translateZ(0);
+  z-index: -2;
+}
+
+body::before {
+  inset: auto auto 20% -15%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(18, 199, 255, 0.5), transparent 65%);
+}
+
+body::after {
+  inset: 5% -10% auto auto;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(127, 255, 212, 0.45), transparent 70%);
+}
+
+.glass-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(24px);
+}
+
+.aurora-border {
+  border: 1px solid rgba(146, 228, 255, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.ai-gradient {
+  background-image: var(--gradient-primary);
+}
+
+.mint-gradient {
+  background-image: var(--gradient-mint);
+}
+
+.nav-blur {
+  background: var(--nav-blur);
+  backdrop-filter: blur(24px);
+}
